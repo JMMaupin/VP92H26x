@@ -1,0 +1,5 @@
+# Dépendance d'exécution
+PySide6>=6.6
+
+# Optionnel : uniquement pour (re)générer l'icône via assets/make_icon.py
+Pillow>=10.0

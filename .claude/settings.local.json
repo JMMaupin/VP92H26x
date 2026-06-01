@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"import PySide6; print\\('PySide6', PySide6.__version__\\)\")",
+      "Bash(python -c \"import PyQt6.QtCore as c; print\\('PyQt6', c.PYQT_VERSION_STR\\)\")",
+      "Bash(python -c \"import PIL; print\\('Pillow', PIL.__version__\\)\")",
+      "Bash(ffmpeg -version)",
+      "Bash(ffprobe -version)",
+      "PowerShell($ff = Get-Command ffmpeg -ErrorAction SilentlyContinue; $fp = Get-Command ffprobe -ErrorAction SilentlyContinue; if \\($ff\\) { \"ffmpeg: $\\($ff.Source\\)\" } else { \"ffmpeg: NOT FOUND\" }; if \\($fp\\) { \"ffprobe: $\\($fp.Source\\)\" } else { \"ffprobe: NOT FOUND\" }; \"winget ffmpeg available? checking...\"; \\(winget search --id Gyan.FFmpeg --accept-source-agreements 2>$null | Select-String 'Gyan.FFmpeg'\\) -ne $null)",
+      "PowerShell(python -m app.ffmpeg_tools)",
+      "PowerShell(python assets/make_icon.py)",
+      "PowerShell(Get-ChildItem bin -ErrorAction SilentlyContinue | Select-Object Name, @{N='MB';E={[math]::Round\\($_.Length/1MB,1\\)}}; \"---verify---\"; & bin\\\\ffmpeg.exe -version 2>&1 | Select-Object -First 1; & bin\\\\ffprobe.exe -version 2>&1 | Select-Object -First 1; \"---x264 encoder?---\"; \\(& bin\\\\ffmpeg.exe -hide_banner -encoders 2>&1 | Select-String 'libx264'\\) -ne $null)",
+      "PowerShell(Get-ChildItem bin | Select-Object Name, @{N='MB';E={[math]::Round\\($_.Length/1MB,1\\)}}; \"--- versions ---\"; & \".\\\\bin\\\\ffmpeg.exe\" -version 2>&1 | Select-Object -First 1; & \".\\\\bin\\\\ffprobe.exe\" -version 2>&1 | Select-Object -First 1; \"--- libx264 present? ---\"; [bool]\\(& \".\\\\bin\\\\ffmpeg.exe\" -hide_banner -encoders 2>&1 | Select-String 'libx264'\\); \"--- vp9 decoder present? ---\"; [bool]\\(& \".\\\\bin\\\\ffmpeg.exe\" -hide_banner -decoders 2>&1 | Select-String 'vp9'\\))",
+      "PowerShell($env:QT_QPA_PLATFORM='offscreen'; python _smoke.py)",
+      "PowerShell(python _shot.py)",
+      "PowerShell($env:QT_QPA_PLATFORM='offscreen'; python _verify.py)",
+      "PowerShell($env:QT_QPA_PLATFORM='offscreen'; $env:PYTHONIOENCODING='utf-8'; python _verify.py)",
+      "PowerShell($env:QT_QPA_PLATFORM='windows'; $env:PYTHONIOENCODING='utf-8'; python _verify.py)",
+      "Bash(QT_QPA_PLATFORM=offscreen python -c ' *)",
+      "PowerShell(& \".\\\\bin\\\\ffmpeg.exe\" -hide_banner -loglevel error -y -f lavfi -i \"testsrc2=size=640x360:rate=24:duration=3\" -f lavfi -i \"sine=frequency=440:duration=3\" -c:v libvpx-vp9 -b:v 0 -crf 40 -c:a libopus -shortest \"sample_audio.webm\"; \"exit: $LASTEXITCODE\"; Get-ChildItem sample_audio.webm | Select-Object Name,@{N='KB';E={[math]::Round\\($_.Length/1KB\\)}})",
+      "PowerShell($env:QT_QPA_PLATFORM='offscreen'; $env:PYTHONIOENCODING='utf-8'; python _audiotest.py)",
+      "PowerShell($env:QT_QPA_PLATFORM='windows'; python _shot.py)",
+      "PowerShell($env:QT_QPA_PLATFORM='offscreen'; $env:PYTHONIOENCODING='utf-8'; python _gputest.py)",
+      "PowerShell($env:QT_QPA_PLATFORM='windows'; $env:PYTHONIOENCODING='utf-8'; python _shot.py)",
+      "PowerShell($env:QT_QPA_PLATFORM='offscreen'; $env:PYTHONIOENCODING='utf-8'; python _hevctest.py)",
+      "PowerShell($env:QT_QPA_PLATFORM='offscreen'; $env:PYTHONIOENCODING='utf-8'; python _chk.py; Remove-Item _chk.py -ErrorAction SilentlyContinue)"
+    ]
+  }
+}
